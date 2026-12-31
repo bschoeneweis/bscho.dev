@@ -17,8 +17,20 @@
   margin-bottom: 1rem;
 }
 
+.mobileMap {
+  display: none;
+}
+
 /* Mobile */
 @media (max-width: 700px) {
+  .desktopMap {
+    display: none;
+  }
+
+  .mobileMap {
+    display: inline;
+  }
+
   .nameIntro {
     font-size: 1.6rem;
     margin-bottom: 1.25rem;
