@@ -85,9 +85,8 @@ body {
       background-position: center top;
     }
 
-    &::after,
-    & body::after {
-      content: '';
+    & .skyEdge,
+    & .fieldEdge {
       position: fixed;
       z-index: 2;
       left: 0;
@@ -96,12 +95,12 @@ body {
       pointer-events: none;
     }
 
-    &::after {
+    & .skyEdge {
       top: calc(-1 * var(--edge));
       background: var(--sky);
     }
 
-    & body::after {
+    & .fieldEdge {
       bottom: calc(-1 * var(--edge));
       background: var(--field);
     }

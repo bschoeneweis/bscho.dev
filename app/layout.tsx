@@ -29,6 +29,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={GeistSans.className}>
+        <div className="skyEdge" aria-hidden="true" />
+        <div className="fieldEdge" aria-hidden="true" />
         <main className={`${styles.main} mainLayout`}>
           <Header/>
           <section className={`${styles.section} mainSection`}>
