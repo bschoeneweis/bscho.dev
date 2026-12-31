@@ -31,7 +31,7 @@ body {
   color: white;
   text-shadow: var(--text-shadow);
   background-color: #cbc7b3;
-  background-image:
+  --landscape:
     linear-gradient(
       180deg,
       rgba(18, 22, 18, 0.06) 0%,
@@ -47,6 +47,7 @@ body {
       #35472f 78%,
       #414434 100%
     );
+  background-image: var(--landscape);
   background-repeat: no-repeat, no-repeat, no-repeat;
   background-size: cover, cover, cover;
   background-position: center center, center center, center center;
@@ -57,6 +58,52 @@ body {
   html,
   body {
     background-position: center top, center top, center top;
+  }
+}
+
+@supports (-webkit-touch-callout: none) {
+  html:not(:has(.writingPostPage, .touchGrassPage)) {
+    --sky: #cbc7b3;
+    --field: #283621;
+    --edge: 6px;
+    background: var(--sky);
+
+    & body {
+      background: var(--field);
+    }
+
+    & body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to bottom, var(--sky) var(--edge), transparent 40px),
+        linear-gradient(to top, var(--field) var(--edge), transparent 64px),
+        var(--landscape);
+      background-size: cover;
+      background-position: center top;
+    }
+
+    &::after,
+    & body::after {
+      content: '';
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: var(--edge);
+      pointer-events: none;
+    }
+
+    &::after {
+      top: 0;
+      background: var(--sky);
+    }
+
+    & body::after {
+      bottom: 0;
+      background: var(--field);
+    }
   }
 }
 
